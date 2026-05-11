@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#121726" />
+    <title>resume-holder · modern surface</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Merriweather:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="glow-grid" aria-hidden="true"></div>
+    <header class="header">
+      <p class="eyebrow">Legacy Repo Rebuilder</p>
+      <h1>Resume Holder Modern Surface</h1>
+      <p class="lede">
+        A clean, local-first resume portfolio that keeps the original resume files and makes
+        discovery, download, and preview behavior easier.
+      </p>
+      <div class="header-actions">
+        <a class="btn btn-primary" href="../README.md" target="_blank" rel="noreferrer">
+          Open legacy README
+        </a>
+        <a
+          class="btn"
+          href="https://drive.google.com/file/d/1P3iJq2C8RBIP_AzgzeKAqvDPYCbyqD6T/view?usp=sharing"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Open drive resume
+        </a>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel controls" aria-label="controls">
+        <label class="search" for="resume-search">Search files</label>
+        <div class="search-row">
+          <input
+            id="resume-search"
+            type="search"
+            placeholder="Type keyword like pdf or docx"
+            aria-describedby="search-help"
+            autocomplete="off"
+          />
+          <button id="clear-search" type="button" class="btn btn-inline">Clear</button>
+        </div>
+        <p id="search-help" class="hint">
+          Tip: type <strong>docx</strong> to show editable source files or <strong>pdf</strong> to view
+          printable output only.
+        </p>
+        <div class="toolbar">
+          <button id="toggle-theme" type="button" class="btn btn-secondary">High contrast</button>
+          <button id="download-copy" type="button" class="btn btn-secondary">Copy summary text</button>
+          <button id="focus-list" type="button" class="btn btn-secondary">Focus file list</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-live="polite" aria-label="summary">
+        <h2>Snapshot</h2>
+        <p id="snapshot" class="snapshot-text">
+          Loading snapshot...
+        </p>
+      </section>
+
+      <section class="panel" aria-label="resume catalog">
+        <div class="section-head">
+          <h2>Available assets</h2>
+          <span id="count-pill" class="pill">0 files</span>
+        </div>
+        <div id="resume-list" class="resume-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <template id="resume-item-template">
+      <article class="resume-card">
+        <header>
+          <h3 data-field="name"></h3>
+          <p class="meta" data-field="meta"></p>
+        </header>
+        <p class="description" data-field="description"></p>
+        <div class="card-actions">
+          <a class="btn btn-small" data-role="open" target="_blank" rel="noreferrer">Open</a>
+          <button class="btn btn-small btn-secondary" data-role="copy">Copy path</button>
+          <a class="btn btn-small" data-role="download">Download</a>
+        </div>
+      </article>
+    </template>
+
+    <footer class="footer">
+      <small>
+        Legacy preserved behavior: the old direct resume link now remains available. New path adds
+        searchable local listing and keyboard-first navigation for daily use.
+      </small>
+      <a href="README.md">Read rebuild notes</a>
+    </footer>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
